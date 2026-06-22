@@ -1,0 +1,40 @@
+# =============================================================================
+# Configuracion central del pipeline FWI (Fire Weather Index)
+# Dataset: "Global 0.25 deg daily observed and counterfactual fire weather
+#          index (1979-2024)" - Abatzoglou, Yin, Jones et al. (2026), Dryad
+#          https://doi.org/10.5061/dryad.cfxpnvxkp
+# =============================================================================
+
+paths:
+  raw_dir: "data/raw"                 # .nc descargados de Dryad
+  processed_dir: "data/processed"     # Parquet lake (salida de nc_to_parquet.py)
+  output_dir: "outputs"               # Resultados de los jobs de Spark
+
+dataset:
+  start_year: 1979
+  end_year: 2024
+  # Periodo base usado para calcular el umbral climatologico FWI90
+  # (idealmente las primeras 2-3 decadas del registro)
+  baseline_start_year: 1979
+  baseline_end_year: 2008
+  # Percentil que define un dia de "fuego extremo" (siguiendo la literatura: P90)
+  percentile_threshold: 0.9
+  # Fraccion minima de celdas de la grilla en estado extremo para considerar
+  # el dia como "Synchronous Fire Weather" (SFW), siguiendo Abatzoglou et al.
+  sfw_area_fraction: 0.30
+  # Resolucion (en grados) a la que se agrega la grilla para el mapa de
+  # tendencias, para mantener el job tratable en un cluster pequeno/local.
+  trend_grid_aggregation_deg: 1.0
+
+regions:
+  # Bandas latitudinales simplificadas usadas como sustituto ligero de las
+  # regiones GFED del paper (no requieren shapefiles externos).
+  boreal_min_lat: 50
+  tropical_max_lat: 23.5
+
+spark:
+  app_name: "FWI-GlobalAnalysis"
+  master: "local[*]"
+  driver_memory: "8g"
+  executor_memory: "8g"
+  shuffle_partitions: 200
