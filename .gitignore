@@ -1,0 +1,23 @@
+# Datos (no versionar, son demasiado pesados: ~10 GB crudos)
+data/raw/*.nc
+data/processed/**
+
+# Outputs generados
+outputs/**
+!outputs/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Sistema
+.DS_Store
+.ipynb_checkpoints/
